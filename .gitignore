@@ -14,4 +14,14 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .idea/
-.claude/settings.local.json
+
+# Editor & AI tooling (local only)
+.agents/
+.claude/
+.vscode/
+.husky/
+AGENTS.md
+CLAUDE.md
+skills-lock.json
+design.md
+docs/

@@ -6,16 +6,18 @@ A minimal academic personal portfolio built with Astro.
 
 ```text
 /
-├── public/
+├── public/          # static assets
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── assets/      # optimized images (bio, projects)
+│   ├── components/
+│   ├── content/     # content collections (bio, projects)
+│   ├── layouts/
+│   ├── lib/         # content queries and helpers
+│   ├── pages/       # file-based routes
+│   └── styles/      # global styles and design tokens
+├── astro.config.mjs
 └── package.json
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-Any static assets, like images, can be placed in the `public/` directory.
 
 ## Commands
 
@@ -29,5 +31,3 @@ All commands are run from the root of the project, from a terminal:
 | `pnpm preview`         | Preview your build locally, before deploying     |
 | `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-See the stack decision at [docs/specs/0001-stack-and-architecture](docs/specs/0001-stack-and-architecture/index.md) for the reasoning behind the choices here.
