@@ -20,8 +20,4 @@ pnpm-debug.log*
 .claude/
 .vscode/
 .husky/
-AGENTS.md
-CLAUDE.md
 skills-lock.json
-design.md
-docs/

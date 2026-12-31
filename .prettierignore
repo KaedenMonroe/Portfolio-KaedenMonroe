@@ -10,3 +10,6 @@ pnpm-lock.yaml
 # Owned surgically by /architect, /scope, and /develop's own spec/scope writes;
 # reformatting prose here fights those skills' single-line edit rules
 docs/
+
+# Owned by Backlog.md CLI; reformatting fights tool-managed frontmatter and markdown
+backlog/
