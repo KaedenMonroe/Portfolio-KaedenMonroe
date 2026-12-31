@@ -34,7 +34,10 @@ const { projects } = Astro.props;
     </ul>
   </div>
 
-  <div class="mt-4 px-gutter sm:flex sm:justify-between sm:gap-6">
+  <div
+    class="relative mt-4 px-gutter"
+    style={`--marks-w:${projects.length * 2}rem`}
+  >
     {/* All captions share one grid cell, so the tallest sets the height. */}
     <div class="grid gap-4">
       {
@@ -45,7 +48,7 @@ const { projects } = Astro.props;
             data-active={index === 0 ? "" : undefined}
             data-announce={`${data.title}, ${data.subtitle}`}
           >
-            <p class="font-medium">
+            <p class="font-medium sm:pr-[calc(var(--marks-w)+1rem)]">
               <InlineLink href={`/projects/${id}`}>{data.title}</InlineLink>
             </p>
             <p class="mt-0.5 text-sm text-text-secondary">{data.subtitle}</p>
@@ -58,7 +61,7 @@ const { projects } = Astro.props;
     <div
       role="group"
       aria-label="Choose a project"
-      class="-mx-1.5 flex shrink-0 sm:-mt-2.5 noscript:hidden"
+      class="-mx-1.5 flex sm:absolute sm:top-0 sm:right-gutter sm:-mt-2.5 noscript:hidden"
       data-carousel-marks
     >
       {
