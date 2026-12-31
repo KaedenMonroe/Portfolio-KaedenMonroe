@@ -1,13 +1,13 @@
 ---
 import { Image } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
+import type { CarouselProject } from "../lib/content";
 import {
   CARD_HEIGHT_DESKTOP,
   CARD_HEIGHT_MOBILE,
   CARD_HEIGHT_TABLET,
 } from "../lib/cardSize";
 
-type GalleryItem = CollectionEntry<"projects">["data"]["gallery"][number];
+type GalleryItem = CarouselProject["data"]["gallery"][number];
 
 interface Props {
   cover: ImageMetadata;

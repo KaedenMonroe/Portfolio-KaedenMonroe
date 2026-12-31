@@ -1,9 +1,9 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import type { CarouselProject } from "../lib/content";
 import ProjectCard from "./ProjectCard.astro";
 
 interface Props {
-  projects: CollectionEntry<"projects">[];
+  projects: CarouselProject[];
 }
 
 const { projects } = Astro.props;

@@ -1,6 +1,6 @@
 ---
 name: "Kaeden Monroe"
-title: "MechE Junior @ University of Delaware"
+title: "MechE Junior @ University of Delaware · Incoming Intern @ MDI"
 avatar: ~assets/bio/avatar-placeholder.svg
 avatarAlt: "Placeholder avatar icon with Kaeden's initials, real photo coming soon"
 email: monroekaeden820@gmail.com
@@ -8,9 +8,8 @@ resumeUrl: /resume.pdf
 linkedinUrl: https://www.linkedin.com/in/kaedenmonroe/
 ---
 
-I'm a Mechanical Engineering student at the University of Delaware, based in the East Coast. Last summer, I interned in UD's Neuromuscular Biomechanics Lab, researching gait detection using an insole sensor developed by the Center for Composite Materials. This past winter, through UD's Research
-Experience for Undergraduates program, I pivoted to build a one-click 3D reconstruction pipeline using Gaussian Splatting for drone imagery - an extension of work from the undergraduate VIP: Drones research group.
+I study Mechanical Engineering at the University of Delaware (graduating May 2028) and focus on controls, robotics, and electro-mechanical systems. This summer I'm joining MDI (Multi-Dimensional Integration, Inc.) as a Controls & Automation Engineering Intern.
 
-During the academic year, I lead VIP: Drones, TA a freshman technical communications course and Spencer Lab testing suite, serve as a student ambassador for the College of Engineering, and train for triathlons. I'm drawn to systems design, cognitive psychology, and multidisciplinary collaboration.
+I lead VIP: Drones, a 20-person team working on embedded flight hardware, autonomy, and 3D site reconstruction. I also lead our year-long Junior Design team building an autonomous pill-bottle filler for Norwalt Design and Omega Design. Before that, I worked on UAV 3D reconstruction in UD's Machine Learning and AI Lab and wearable gait sensing in the Neuromuscular Biomechanics Lab.
 
-I'm currently working through 1–2 week build sprints to develop a working competency in real-time control and sensor fusion.
+On campus, I TA Spencer Laboratory's Mechanical Engineering Test Lab and MEEG104 Technical Writing, and I'm a College of Engineering Ambassador.

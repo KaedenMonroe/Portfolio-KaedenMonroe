@@ -17,6 +17,17 @@ const galleryItem = (image: ImageFunction) =>
     }),
   ]);
 
+const projectBase = {
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  tags: z.array(z.string()).default([]),
+  liveUrl: z.url().optional(),
+  githubUrl: z.url().optional(),
+  order: z.number().int(),
+  date: z.coerce.date().optional(),
+  draft: z.boolean().default(false),
+};
+
 const bio = defineCollection({
   loader: glob({ pattern: "index.md", base: "./src/content/bio" }),
   schema: ({ image }) =>
@@ -34,19 +45,19 @@ const bio = defineCollection({
 const projects = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string().min(1),
-      subtitle: z.string().min(1),
-      tags: z.array(z.string()).default([]),
-      cover: image(),
-      coverAlt: z.string().min(1),
-      gallery: z.array(galleryItem(image)).default([]),
-      liveUrl: z.url().optional(),
-      githubUrl: z.url().optional(),
-      order: z.number().int(),
-      date: z.coerce.date().optional(),
-      draft: z.boolean().default(false),
-    }),
+    z.discriminatedUnion("placement", [
+      z.object({
+        ...projectBase,
+        placement: z.literal("carousel"),
+        cover: image(),
+        coverAlt: z.string().min(1),
+        gallery: z.array(galleryItem(image)).default([]),
+      }),
+      z.object({
+        ...projectBase,
+        placement: z.literal("aside"),
+      }),
+    ]),
 });
 
 export const collections = { bio, projects };

@@ -2,20 +2,22 @@
 
 ## Last done
 - Cloned `Portfolio-KaedenMonroe` to `C:\Users\kaede\projects\Portfolio-KaedenMonroe` (`main`).
-- Updated `.gitignore` to track `AGENTS.md`, `CLAUDE.md`, `docs/`, and `DESIGN.md` (while keeping `.agents/`, `.claude/`, `.vscode/`, `.husky/`, and `skills-lock.json` local-only).
-- Created `AGENTS.md`, `CLAUDE.md`, `docs/STATUS.md`, and `docs/GOALS.md`.
-- Initialized Backlog.md board in `backlog/` and seeded initial tasks (`TASK-1` to `TASK-4`).
-- Added `.gitattributes` (`* text=auto eol=lf`), normalized tracked text files in the working tree to LF, and formatted `AGENTS.md` with Prettier.
-- Installed `pnpm` (`12.31.0`) globally and ran `pnpm install` (`node v26.15.0` vs `engines.node ^24.0.0`, harmless warning).
-- Verified full check command passes: `pnpm lint`, `pnpm format:check`, `pnpm typecheck` (0 errors/warnings/hints), and `pnpm build` (1 page, 10 optimized images; `autonomous_flight.webp` outputs at `2.89 MB`).
-- Installed design skills globally: Impeccable (`~/.claude/skills/impeccable`, `~/.agent/skills/impeccable`, `--no-hooks`) and `emilkowalski/skills` (`emil-design-eng`, `learn-taste`, `prototype` in `~/.agents/skills`, symlinked to Claude Code & Antigravity).
+- Committed Groundwork setup, `.gitattributes` (LF normalization), `.prettierignore` (`backlog/`), `AGENTS.md`, `CLAUDE.md`, `docs/`, and `backlog/` (`b8bf3d7`).
+- Completed `TASK-2` (bio/title, general 1-page resume, project writeups, aside section, and scaffolded carousel entries):
+  - Redrafted and humanized `src/content/bio/index.md` (`20-person` VIP: Drones, dropped triathlons and build sprints line).
+  - Installed `blader/humanizer` (`5.0.2`) globally (`~/.agents/skills/humanizer`, junctioned to `~/.claude/skills/humanizer` and `~/.gemini/config/skills/humanizer`) and ran it across portfolio prose and resume text.
+  - Replaced `public/resume.pdf` with a broader 1-page Typst general resume covering MDI (incoming Summer 2027), VIP: Drones (`20-person`), both research labs (ML/AI Lab, Neuromuscular Biomechanics Lab), both TA roles (Test Lab TA, MEEG104 Technical Writing TA), selected projects, and verified skills. Dropped `Relevant Coursework` and header LinkedIn link; recorded both hard rules in `AGENTS.md` and `intern-search`'s `resume-structure.md`.
+  - Added `placement: "carousel" | "aside"` discriminated union in `src/content.config.ts`, `getCarouselProjects()` / `getAsideProjects()` in `src/lib/content.ts`, and `src/components/ProjectAside.astro` (`Other Technical Work`) with `thermal-chamber-pid.md` and `data-center-thermal.md` live.
+  - Scaffolded 4 draft carousel projects (`draft: true`, `~assets/projects/placeholder.svg`) with photo drop folders under `src/assets/projects/<slug>/`: `autonomous-pill-bottle-filler`, `robotic-arm-simulink`, `agentic-part-sourcing`, and `electronics-enclosures`.
+  - Updated existing published carousel entries (`vip-drones`, `gait-sensor`, `wooden-frame-fea` confirmed Statics).
+  - Verified full check suite passes: `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, and `pnpm build`.
 
 ## Next
-- Update portfolio content first (Goal 2):
-  - `TASK-1`: Replace `src/assets/bio/avatar-placeholder.svg` with a real headshot.
-  - `TASK-2`: Update bio, title, resume, and project writeups.
+- `TASK-1`: Replace `src/assets/bio/avatar-placeholder.svg` with a real headshot (Goal 2).
+- `TASK-5`: Drop real photos into `src/assets/projects/<slug>/` for the 4 scaffolded carousel projects, update `cover`/`coverAlt`, and flip `draft: false`.
 - `TASK-3`: Run `/impeccable init` (or `critique`) and `/prototype` after content updates, capturing chosen visual rules in `DESIGN.md` (Goal 3).
 - `TASK-4`: Optimize `autonomous_flight.webp` output size (`2.89 MB`).
 
 ## Waiting on the user
-- Real headshot file and updated bio/title/resume/project details for `TASK-1` / `TASK-2`, and confirmation on whether to push the Groundwork setup commit to `origin`.
+- Real headshot for `TASK-1` and photos for the 4 scaffolded carousel projects (`TASK-5`).
+- Confirm whether `Minor: Mathematics` should be added to future resumes (omitted because `master-resume.yaml` omits it).

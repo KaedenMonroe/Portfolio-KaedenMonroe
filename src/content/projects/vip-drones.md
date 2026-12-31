@@ -1,8 +1,16 @@
 ---
-title: "VIP: Drones — UAV Reconstruction & Fleet Operations"
-subtitle: "Sector lead directing UAV data pipelines and drone fleet operations for site analysis"
+placement: carousel
+title: "VIP: Drones: Autonomy, Hardware & 3D Pipelines"
+subtitle: "Sector lead for a 20-person drone team: embedded C++, ROS 2, PX4 HIL & 3D pipelines"
 tags:
-  ["Robotics", "Computer Vision", "UAV", "Photogrammetry", "Project Management"]
+  [
+    "Robotics",
+    "Embedded Systems",
+    "ROS 2",
+    "Computer Vision",
+    "UAV",
+    "Project Management",
+  ]
 cover: ~assets/projects/vip-drones/autonomous_flight.webp
 coverAlt: "DJI Matrice 350 RTK drone hovering above a parking lot during an autonomous flight test, controller in the foreground"
 gallery:
@@ -17,12 +25,10 @@ date: 2026-02-01
 draft: false
 ---
 
-As Sector Lead for the Vertically Integrated Projects (VIP) Drones program at UD, I direct sector-level operations spanning software, hardware, and field data collection — managing budget, critical path scheduling, and a drone fleet used for autonomous site analysis.
+As Sector Lead for UD's 20-person Vertically Integrated Projects (VIP) Drones program, I oversee software, embedded hardware, and field data collection. I run critical path scheduling and kept site analysis projects at 100% milestone completion.
 
-On the software side, I developed automated Python pipelines to convert raw 2D UAV video into high-fidelity 3D environments using Gaussian Splatting and photogrammetry. To keep reconstruction viable on constrained hardware, I integrated active frame pruning during capture and post-generation Gaussian pruning, cutting memory usage enough to support real-time rendering on mobile platforms. The resulting 3D site reconstructions feed directly into BIM integration and site design workflows.
+On the autonomy and hardware side, I read electrical schematics, designed circuit diagrams, sized LiPo battery packs, and wired power distribution across STM32 and Raspberry Pi platforms. I wrote embedded C++ firmware, configured ArduPilot flight control software, connected flight controllers and sensor nodes over ROS 2, modeled the drone in Gazebo, and ran hardware-in-the-loop (HIL) testing with PX4 and a Raspberry Pi. I also used OpenCV for camera-based detection to classify drone data.
 
-On the operations side, I manage the Bill of Materials and vendor relationships (including DJI) for hardware repairs, and lead electro-mechanical maintenance on the fleet - diagnosing and repairing internal component failures with multimeters and soldering equipment. I also conduct autonomous and manual aerial data collection missions, applying sensor fusion techniques to support volume reconstruction and object tracking.
+During my Winter 2025–2026 research in UD's Machine Learning and AI Lab, I built automated Python pipelines that turn raw 2D UAV video into 3D environments with structure-from-motion photogrammetry and Gaussian Splatting, cutting processing time by over 50%. I added active frame pruning and post-generation Gaussian pruning so the models render in real time on mobile devices and feed directly into BIM and site design workflows.
 
-To keep the sector coordinated as it scaled, I set up and now manage our internal team platform: Notion for documentation, SOPs, and knowledge management, Linear for task tracking and sprint-style planning across the software and hardware sub-teams. This replaced ad hoc messaging-based coordination and gave the sector a persistent record of decisions, open issues, and onboarding material for new members.
-
-I authored the team's SOPs for program deployment to standardize process consistency and scalability as the sector has grown.
+On the operations side, I manage the Bill of Materials (BOM) and vendor repairs (including DJI), cutting fleet downtime by 25% through sourcing changes, and handle multimeter and soldering repairs across the fleet. I wrote requirements, broke the platform into subsystems, set up the team's workflow in Linear, Jira, ClickUp, and Git/GitHub with peer code review, and authored deployment SOPs.

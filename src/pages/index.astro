@@ -4,14 +4,16 @@ import Nav from "../components/Nav.astro";
 import Avatar from "../components/Avatar.astro";
 import SectionWrapper from "../components/SectionWrapper.astro";
 import ProjectCarousel from "../components/ProjectCarousel.astro";
-import { getBio, getVisibleProjects } from "../lib/content";
+import ProjectAside from "../components/ProjectAside.astro";
+import { getBio, getCarouselProjects, getAsideProjects } from "../lib/content";
 import { render } from "astro:content";
 
 const bio = await getBio();
 const { name, title, avatar, avatarAlt, resumeUrl } = bio.data;
 const { Content } = await render(bio);
 
-const projects = await getVisibleProjects();
+const carouselProjects = await getCarouselProjects();
+const asideProjects = await getAsideProjects();
 ---
 
 <Layout title={name} description={`${title}. Bio, research, and project work.`}>
@@ -43,14 +45,19 @@ const projects = await getVisibleProjects();
       aria-label="Projects"
       class="mx-auto flex min-h-screen w-full max-w-[1800px] flex-col justify-center lg:min-h-0 lg:mt-16 lg:shrink-0"
     >
-      <ProjectCarousel projects={projects} />
+      <ProjectCarousel projects={carouselProjects} />
     </SectionWrapper>
 
+    {
+      asideProjects.length > 0 && (
+        <div class="mx-auto mt-16 w-full max-w-4xl px-6 pb-16 lg:mt-14 lg:pb-24 lg:shrink-0">
+          <ProjectAside projects={asideProjects} />
+        </div>
+      )
+    }
+
     <!-- Bottom slack (desktop only): grows to fill any leftover viewport
-         height so the page doesn't just end at the carousel; never
-         shrinks below 96px (this tier's old fixed pb-24), the floor for
-         "a little room to scroll" on a shorter viewport. A relationship
-         to whatever room is actually left, not a fixed size. -->
-    <div class="lg:min-h-24 lg:flex-1" aria-hidden="true"></div>
+         height when the page is shorter than the screen. -->
+    <div class="lg:min-h-12 lg:flex-1" aria-hidden="true"></div>
   </div>
 </Layout>
