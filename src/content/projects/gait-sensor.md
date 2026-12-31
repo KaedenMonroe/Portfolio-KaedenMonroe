@@ -1,7 +1,9 @@
 ---
+placement: carousel
 title: "Insole-Based Gait Analysis via Signal Processing"
-subtitle: "MATLAB signal processing pipeline for wearable force-sensing gait data"
-tags: ["Biomechanics", "Signal Processing", "MATLAB", "Data Analysis"]
+subtitle: "MATLAB pipeline analyzing 40+ pressure-sensor gait trials in UD's biomechanics lab"
+tags:
+  ["Biomechanics", "Signal Processing", "MATLAB", "Sensors", "Data Analysis"]
 cover: ~assets/projects/gait-sensor/gaitfoot.webp
 coverAlt: "Closeup of an instrumented sandal with wired force sensors used for gait data collection"
 gallery:
@@ -16,8 +18,8 @@ date: 2025-06-01
 draft: false
 ---
 
-As an undergraduate researcher in the Neuromuscular Biomechanics Lab, I worked on wearable mobility monitoring using insole-based force sensors. My primary contribution was building MATLAB signal processing routines, peak detection and time-series segmentation, to extract usable gait metrics from raw force-trial data across a large number of trials.
+As an undergraduate researcher in UD's Neuromuscular Biomechanics Lab (Summer 2025), I worked on wearable mobility monitoring using insole-based pressure sensors. I built an automated MATLAB signal processing pipeline (peak detection and time-series segmentation) to extract gait metrics from over 40 unique data trials without manual reprocessing.
 
-Beyond signal extraction, I performed process mapping and time-series analysis to identify critical gait phases, applying methodologies borrowed from Industrial Engineering time studies to establish performance baselines for the lab's mobility monitoring work.
+In the lab, I designed data collections with human participants, set up the insole-based pressure sensors, and tested live sensor data during trials. Beyond signal extraction, I performed process mapping and time-series analysis to identify critical gait phases, borrowing Industrial Engineering time-study methods to establish performance baselines for the lab's monitoring work.
 
-I partnered closely with graduate researchers to refine mobile app prototypes built on top of this data, incorporating stakeholder feedback to improve real-time usability. The project concluded with a co-authored internal poster presenting the signal processing methodology and wearable monitoring status to the broader lab.
+I also built mobile app prototypes in Figma and partnered with graduate researchers to refine them using stakeholder feedback. The project concluded with a co-authored internal poster presentation summarizing the signal processing results and monitoring status to an audience of 150 researchers.

@@ -1,7 +1,8 @@
 ---
+placement: carousel
 title: "Wooden Frame Structural Analysis"
-subtitle: "Manual load calculations and FEA validation for a wooden frame assembly"
-tags: ["Structural Analysis", "FEA", "Mechanics of Solids", "CAD"]
+subtitle: "Hand calculations, FEA validation, and GD&T drawings for a wooden frame assembly"
+tags: ["Structural Analysis", "FEA", "Statics", "GD&T", "AutoCAD"]
 cover: ~assets/projects/wooden-frame-fea/bikeframe_loadingdock.webp
 coverAlt: "Assembled wooden-frame bicycle prototype locked to a bike rack outside a lab building"
 gallery:
@@ -16,8 +17,6 @@ date: 2025-10-01
 draft: false
 ---
 
-For this Mechanics of Solids project, I designed a wooden frame assembly and evaluated its structural performance under load - starting with manual hand calculations for shear and deflection to establish a target safety factor, then validating those results against Finite Element Analysis.
+For this Statics project (Oct–Dec 2025), I designed a wooden frame assembly and checked its performance under load. I started with hand calculations for shear and deflection, then validated them with steady-state Finite Element Analysis (FEA).
 
-The FEA pass served two purposes: confirming the manual calculations held up under a more rigorous load model, and identifying opportunities to optimize material usage without compromising structural integrity. I carried the validated design through to fabrication-ready documentation — comprehensive 2D technical drawings and a full Bill of Materials, built to GD&T principles.
-
-This project was as much an exercise in cross-checking analytical methods against simulation as it was in the design itself: the manual and FEA results had to agree before the design was considered validated.
+The FEA confirmed the hand calculations held up under a fuller load model and showed where I could cut material while meeting class structural standards. I finished with fabrication documentation: technical drawings and a Bill of Materials (BOM) following GD&T principles.
