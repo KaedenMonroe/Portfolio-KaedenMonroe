@@ -1,5 +1,6 @@
 ---
 import type { CarouselProject } from "../lib/content";
+import InlineLink from "./InlineLink.astro";
 import ProjectCard from "./ProjectCard.astro";
 
 interface Props {
@@ -7,341 +8,194 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-const first = projects[0];
 ---
 
-<div class="relative" data-carousel>
+<div data-carousel>
+  {/* Scrolls and snaps natively until the script below hands it to Embla. */}
   <div
     data-carousel-viewport
-    role="region"
-    aria-label="Projects"
+    role="group"
+    aria-label="Project photos"
     tabindex="0"
-    class="snap-x snap-mandatory overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-scrollbar]:hidden"
+    class="snap-x snap-mandatory scroll-px-gutter overflow-x-auto [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
   >
-    <ul class="flex gap-8" data-carousel-track>
+    <ul class="flex gap-3.5 px-gutter sm:gap-5">
       {
         projects.map((project, index) => (
           <li
-            class="shrink-0 snap-center"
+            class="shrink-0 snap-start opacity-55 transition-opacity duration-(--duration-fade) hover:opacity-85 data-active:opacity-100 motion-reduce:transition-none noscript:opacity-100"
             data-carousel-slide
-            data-index={index}
-            data-title={project.data.title}
-            data-subtitle={project.data.subtitle}
+            data-active={index === 0 ? "" : undefined}
           >
-            <ProjectCard
-              cover={project.data.cover}
-              coverAlt={project.data.coverAlt}
-              gallery={project.data.gallery}
-            />
+            <ProjectCard project={project} />
           </li>
         ))
       }
     </ul>
   </div>
 
-  <div class="relative mt-4 h-11" data-carousel-caption-wrapper>
-    {
-      first && (
-        <p
-          class="absolute top-0 left-0 flex flex-col gap-1 transition-[opacity,transform] duration-(--duration-fade) ease-out motion-reduce:duration-0"
-          data-carousel-caption
-          aria-hidden="true"
-        >
-          <span class="text-base font-medium" data-caption-title>
-            {first.data.title}
-          </span>
-          <span class="text-sm text-text-secondary" data-caption-subtitle>
-            {first.data.subtitle}
-          </span>
-        </p>
-      )
-    }
-    <span class="sr-only" data-carousel-caption-live aria-live="polite"></span>
+  <div class="mt-4 px-gutter sm:flex sm:justify-between sm:gap-6">
+    {/* All captions share one grid cell, so the tallest sets the height. */}
+    <div class="grid gap-4">
+      {
+        projects.map(({ id, data }, index) => (
+          <div
+            class="invisible col-start-1 row-start-1 data-active:visible noscript:visible noscript:row-start-auto"
+            data-carousel-caption
+            data-active={index === 0 ? "" : undefined}
+            data-announce={`${data.title}, ${data.subtitle}`}
+          >
+            <p class="font-medium">
+              <InlineLink href={`/projects/${id}`}>{data.title}</InlineLink>
+            </p>
+            <p class="mt-0.5 text-sm text-text-secondary">{data.subtitle}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    {/* Negative margins line up the dashes, not their hit boxes. */}
+    <div
+      role="group"
+      aria-label="Choose a project"
+      class="-mx-1.5 flex shrink-0 sm:-mt-2.5 noscript:hidden"
+      data-carousel-marks
+    >
+      {
+        projects.map(({ data }, index) => (
+          <button
+            type="button"
+            aria-label={`Show ${data.title}`}
+            aria-current={index === 0 ? "true" : undefined}
+            data-carousel-mark
+            class="grid h-11 w-8 cursor-pointer place-items-center before:h-0.5 before:w-5 before:rounded-full before:bg-mark focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent aria-[current=true]:before:h-[3px] aria-[current=true]:before:bg-accent"
+          />
+        ))
+      }
+    </div>
   </div>
+
+  <span class="sr-only" data-carousel-live aria-live="polite"></span>
 </div>
 
 <script>
-  import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
+  import EmblaCarousel from "embla-carousel";
 
-  const FADE_MS = 200;
-  const CYCLE_MS = 1400;
-  const CLICK_DRAG_THRESHOLD = 10;
-  const SETTLE_ANNOUNCE_DELAY = 150;
-  const DEFAULT_DURATION = 25;
-  // Matches the desktop tier breakpoint in ProjectCard.astro's <style> block.
-  const CAPTION_ANCHOR_BREAKPOINT = "(min-width: 64rem)";
-  // Small nudge left of the bio name's own left edge; starting value only,
-  // tune live in the dev server.
-  const CAPTION_ANCHOR_OFFSET = 8;
-
-  function initGalleryCycle(card: HTMLElement, hoverCapable: boolean) {
-    const images = Array.from(
-      card.querySelectorAll<HTMLElement>("[data-gallery-image]"),
-    );
-    if (images.length <= 1) return null;
-
-    let timer: number | null = null;
-    let index = 0;
-
-    function show(next: number) {
-      images.forEach((img, i) => {
-        const active = i === next;
-        img.classList.toggle("opacity-100", active);
-        img.classList.toggle("opacity-0", !active);
-        if (active) img.removeAttribute("aria-hidden");
-        else img.setAttribute("aria-hidden", "true");
-      });
-      index = next;
-    }
-
-    function start() {
-      if (timer !== null) return;
-      timer = window.setInterval(() => {
-        show((index + 1) % images.length);
-      }, CYCLE_MS);
-    }
-
-    function stop() {
-      if (timer !== null) {
-        window.clearInterval(timer);
-        timer = null;
-      }
-      show(0);
-    }
-
-    if (hoverCapable) {
-      card.addEventListener("mouseenter", start);
-      card.addEventListener("mouseleave", stop);
-    }
-
-    return { start, stop };
-  }
+  const MOVE_DURATION = 25;
+  const WHEEL_COOLDOWN_MS = 300;
 
   function initCarousel(root: HTMLElement) {
-    const viewport = root.querySelector<HTMLElement>(
-      "[data-carousel-viewport]",
-    );
-    const slides = Array.from(
-      root.querySelectorAll<HTMLLIElement>("[data-carousel-slide]"),
-    );
-    const captionWrapper = root.querySelector<HTMLElement>(
-      "[data-carousel-caption-wrapper]",
-    );
-    const caption = root.querySelector<HTMLElement>("[data-carousel-caption]");
-    const captionTitle = root.querySelector<HTMLElement>(
-      "[data-caption-title]",
-    );
-    const captionSubtitle = root.querySelector<HTMLElement>(
-      "[data-caption-subtitle]",
-    );
-    const captionLive = root.querySelector<HTMLElement>(
-      "[data-carousel-caption-live]",
-    );
+    const all = (selector: string) =>
+      Array.from(root.querySelectorAll<HTMLElement>(selector));
+    const [viewport] = all("[data-carousel-viewport]");
+    const [markGroup] = all("[data-carousel-marks]");
+    const [live] = all("[data-carousel-live]");
+    const slides = all("[data-carousel-slide]");
+    const captions = all("[data-carousel-caption]");
+    const marks = all("[data-carousel-mark]");
+    const track = slides[0]?.parentElement;
+    if (!viewport || !markGroup || !live || !track) return;
 
-    if (!viewport || slides.length === 0) return;
-
-    const hoverCapable = window.matchMedia("(hover: hover)").matches;
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const cycles = slides.map((slide) => initGalleryCycle(slide, hoverCapable));
-
-    const emblaApi: EmblaCarouselType = EmblaCarousel(viewport, {
-      align: "center",
-      // false (not "trimSnaps"): lets the first/last slide still center
-      // with blank space on the side that has no neighbor, instead of
-      // snapping flush to the viewport edge.
-      containScroll: false,
-      loop: false,
-      dragFree: false,
-      duration: motionQuery.matches ? 0 : DEFAULT_DURATION,
-    });
-
-    // Upgrade from the native scroll-snap fallback to Embla's transform-driven viewport.
     viewport.classList.remove("snap-x", "snap-mandatory", "overflow-x-auto");
     viewport.classList.add("overflow-hidden");
+    viewport.scrollLeft = 0;
 
-    function applyMotionPreference() {
-      emblaApi.reInit({
-        duration: motionQuery.matches ? 0 : DEFAULT_DURATION,
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = () => ({
+      duration: reducedMotion.matches ? 0 : MOVE_DURATION,
+    });
+
+    const embla = EmblaCarousel(viewport, {
+      // The first slide starts at the text column's edge; so should the others.
+      align: () => slides[0].offsetLeft - track.offsetLeft,
+      // Lets the last slides reach that edge too.
+      containScroll: false,
+      ...motion(),
+    });
+    reducedMotion.addEventListener("change", () => embla.reInit(motion()));
+    // Embla animates the end of a drag whatever its duration option says.
+    embla.on("pointerUp", () => {
+      if (reducedMotion.matches) {
+        embla.scrollTo(embla.selectedScrollSnap(), true);
+      }
+    });
+
+    embla.on("select", () => {
+      const active = embla.selectedScrollSnap();
+      const captionHadFocus = captions.some((caption) =>
+        caption.contains(document.activeElement),
+      );
+      for (const items of [slides, captions]) {
+        items.forEach((el, i) =>
+          el.toggleAttribute("data-active", i === active),
+        );
+      }
+      marks.forEach((mark, i) => {
+        if (i === active) mark.setAttribute("aria-current", "true");
+        else mark.removeAttribute("aria-current");
+      });
+      if (captionHadFocus) {
+        captions[active].querySelector("a")?.focus({ preventScroll: true });
+      } else if (track.contains(document.activeElement)) {
+        // Off a clicked photo's link, so Enter cannot act on a past photo.
+        viewport.focus({ preventScroll: true });
+      }
+    });
+    embla.on("settle", () => {
+      const { announce } = captions[embla.selectedScrollSnap()].dataset;
+      live.textContent = announce ?? "";
+    });
+
+    marks.forEach((mark, i) =>
+      mark.addEventListener("click", () => embla.scrollTo(i)),
+    );
+
+    // Embla itself cancels the click that ends a drag.
+    slides.forEach((slide, i) =>
+      slide.addEventListener("click", (event) => {
+        const modified =
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+        if (modified || i === embla.selectedScrollSnap()) return;
+        event.preventDefault();
+        embla.scrollTo(i);
+      }),
+    );
+
+    const keys: Record<string, () => void> = {
+      ArrowLeft: () => embla.scrollPrev(),
+      ArrowRight: () => embla.scrollNext(),
+      Home: () => embla.scrollTo(0),
+      End: () => embla.scrollTo(slides.length - 1),
+    };
+    for (const target of [viewport, markGroup]) {
+      target.addEventListener("keydown", (event) => {
+        const move = keys[event.key];
+        // Alt+Arrow and the like belong to the browser.
+        if (!move || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        move();
       });
     }
-    motionQuery.addEventListener("change", applyMotionPreference);
 
-    function syncInteractive() {
-      if (!viewport) return;
-      const canScroll = emblaApi.scrollSnapList().length > 1;
-      if (canScroll) {
-        viewport.setAttribute("role", "region");
-        viewport.setAttribute("aria-label", "Projects");
-        viewport.setAttribute("tabindex", "0");
-      } else {
-        viewport.removeAttribute("role");
-        viewport.removeAttribute("aria-label");
-        viewport.removeAttribute("tabindex");
-      }
-    }
-    syncInteractive();
-
-    // Desktop only: the caption's title stays put at a fixed x (near the
-    // bio name's left edge) regardless of which card is active, rather
-    // than tracking each card's own (variable) position.
-    function fixedCaptionLeft(): number | null {
-      if (!window.matchMedia(CAPTION_ANCHOR_BREAKPOINT).matches) return null;
-      const bioName = document.querySelector<HTMLElement>("[data-bio-name]");
-      if (!bioName) return null;
-      return bioName.getBoundingClientRect().left - CAPTION_ANCHOR_OFFSET;
-    }
-
-    function positionCaption(slide: HTMLElement) {
-      if (!captionWrapper || !caption) return;
-      const wrapperRect = captionWrapper.getBoundingClientRect();
-      const anchorLeft =
-        fixedCaptionLeft() ?? slide.getBoundingClientRect().left;
-      // Clamp to the wrapper's own box: below the desktop tier, anchorLeft
-      // tracks the active card's raw viewport position, which can sit far
-      // enough right (a wide card, or the trailing blank space `containScroll:
-      // false` allows past the last card) that an unclamped translateX pushes
-      // this absolutely positioned caption past the page's right edge,
-      // widening document scroll instead of just the carousel's own.
-      const maxX = Math.max(0, wrapperRect.width - caption.offsetWidth);
-      const x = Math.min(Math.max(anchorLeft - wrapperRect.left, 0), maxX);
-      caption.style.transform = `translateX(${x}px)`;
-    }
-
-    function updateCaption(index: number) {
-      const slide = slides[index];
-      if (!slide || !caption || !captionTitle || !captionSubtitle) return;
-      positionCaption(slide);
-      const applyText = () => {
-        captionTitle.textContent = slide.dataset.title ?? "";
-        captionSubtitle.textContent = slide.dataset.subtitle ?? "";
-      };
-      if (motionQuery.matches) {
-        applyText();
-        return;
-      }
-      caption.classList.add("opacity-0");
-      window.setTimeout(() => {
-        applyText();
-        caption.classList.remove("opacity-0");
-      }, FADE_MS);
-    }
-
-    let announceTimer: number | null = null;
-    function announceActive(index: number) {
-      const slide = slides[index];
-      if (!slide || !captionLive) return;
-      if (announceTimer !== null) window.clearTimeout(announceTimer);
-      announceTimer = window.setTimeout(() => {
-        captionLive.textContent = `${slide.dataset.title ?? ""}, ${slide.dataset.subtitle ?? ""}`;
-      }, SETTLE_ANNOUNCE_DELAY);
-    }
-
-    emblaApi.on("select", () => updateCaption(emblaApi.selectedScrollSnap()));
-    emblaApi.on("settle", () => {
-      // `select` fires as the scroll animation starts, so the slide's
-      // measured position there can be mid-flight and go stale; resync
-      // once the animation has actually finished moving the DOM.
-      const index = emblaApi.selectedScrollSnap();
-      const slide = slides[index];
-      if (slide) positionCaption(slide);
-      announceActive(index);
-    });
-    emblaApi.on("reInit", () => {
-      syncInteractive();
-      updateCaption(emblaApi.selectedScrollSnap());
-    });
-
-    // Wheel / trackpad: a bounded, discrete step per horizontal gesture (AC-2).
+    // A horizontal wheel or trackpad gesture moves one step.
     let wheelCooldown = false;
     viewport.addEventListener(
       "wheel",
       (event) => {
         if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
         const forward = event.deltaX > 0;
-        if (
-          (forward && !emblaApi.canScrollNext()) ||
-          (!forward && !emblaApi.canScrollPrev())
-        ) {
-          return;
-        }
+        if (forward ? !embla.canScrollNext() : !embla.canScrollPrev()) return;
         event.preventDefault();
         if (wheelCooldown) return;
         wheelCooldown = true;
-        if (forward) emblaApi.scrollNext();
-        else emblaApi.scrollPrev();
+        if (forward) embla.scrollNext();
+        else embla.scrollPrev();
         window.setTimeout(() => {
           wheelCooldown = false;
-        }, 300);
+        }, WHEEL_COOLDOWN_MS);
       },
       { passive: false },
     );
-
-    // Click-to-scroll on a partially visible card, distinguished from a drag release (AC-2, AC-6).
-    let pointerDownX = 0;
-    let didDrag = false;
-    viewport.addEventListener("pointerdown", (event) => {
-      pointerDownX = event.clientX;
-      didDrag = false;
-    });
-    viewport.addEventListener("pointermove", (event) => {
-      if (Math.abs(event.clientX - pointerDownX) > CLICK_DRAG_THRESHOLD) {
-        didDrag = true;
-      }
-    });
-    slides.forEach((slide, index) => {
-      slide.addEventListener("click", () => {
-        if (didDrag) return;
-        emblaApi.scrollTo(index);
-      });
-    });
-
-    // Keyboard: a single focusable region, bounded stepping (AC-3, AC-4).
-    viewport.addEventListener("keydown", (event) => {
-      if (viewport.getAttribute("tabindex") === null) return;
-      switch (event.key) {
-        case "ArrowLeft":
-          event.preventDefault();
-          emblaApi.scrollPrev();
-          break;
-        case "ArrowRight":
-          event.preventDefault();
-          emblaApi.scrollNext();
-          break;
-        case "Home":
-          event.preventDefault();
-          emblaApi.scrollTo(0);
-          break;
-        case "End":
-          event.preventDefault();
-          emblaApi.scrollTo(emblaApi.scrollSnapList().length - 1);
-          break;
-        default:
-          break;
-      }
-    });
-
-    // Keyboard-focus gallery cycling: only the active card, only while the region has :focus-visible (AC-7).
-    if (hoverCapable) {
-      let keyboardActiveIndex: number | null = null;
-      const syncKeyboardCycle = () => {
-        const isFocusVisible =
-          document.activeElement === viewport &&
-          viewport.matches(":focus-visible");
-        const nextIndex = isFocusVisible ? emblaApi.selectedScrollSnap() : null;
-        if (nextIndex === keyboardActiveIndex) return;
-        if (keyboardActiveIndex !== null) cycles[keyboardActiveIndex]?.stop();
-        keyboardActiveIndex = nextIndex;
-        if (keyboardActiveIndex !== null) {
-          cycles[keyboardActiveIndex]?.start();
-        }
-      };
-      viewport.addEventListener("focus", syncKeyboardCycle);
-      viewport.addEventListener("blur", syncKeyboardCycle);
-      emblaApi.on("select", syncKeyboardCycle);
-    }
-
-    updateCaption(emblaApi.selectedScrollSnap());
   }
 
   document

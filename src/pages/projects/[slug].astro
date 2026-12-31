@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import InlineLink from "../../components/InlineLink.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getBio, getCarouselProjects } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const projects = await getCarouselProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      next:
+        projects.length > 1 ? projects[(index + 1) % projects.length] : null,
+    },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { title, subtitle, cover, coverAlt, gallery, tags } = project.data;
+const { Content } = await render(project);
+const bio = await getBio();
+
+const photos = gallery.filter((item) => item.type === "image");
+
+const COLUMN_WIDTH = 672;
+const COVER_MAX_HEIGHT = 420;
+const coverWidth = Math.min(
+  COLUMN_WIDTH,
+  Math.round((COVER_MAX_HEIGHT * cover.width) / cover.height),
+);
+const PHOTO_WIDTH = 329; // half the column, less the gap
+---
+
+<Layout title={`${title} | ${bio.data.name}`} description={subtitle}>
+  <main class="px-gutter pt-6 pb-16 lg:pb-24">
+    <InlineLink href="/#projects">
+      <span aria-hidden="true">←</span> All projects
+    </InlineLink>
+
+    <h1
+      class="mt-5 text-[1.375rem] leading-tight font-medium tracking-[-0.01em] text-balance sm:text-[1.625rem]"
+    >
+      {title}
+    </h1>
+    <p class="mt-1.5 text-text-secondary">{subtitle}</p>
+
+    <Image
+      src={cover}
+      alt={coverAlt}
+      width={coverWidth}
+      widths={[coverWidth, Math.round(coverWidth * 1.5), coverWidth * 2]}
+      sizes={`(min-width: ${coverWidth + 48}px) ${coverWidth}px, calc(100vw - 48px)`}
+      loading="eager"
+      class="mt-5.5 rounded-md"
+    />
+
+    <div class="mt-5.5 flex flex-col gap-3.5 leading-[1.6]">
+      <Content />
+    </div>
+
+    {
+      photos.length > 0 && (
+        <div class="mt-6.5 grid grid-cols-2 items-start gap-3.5">
+          {photos.map(({ src, alt }) => (
+            <Image
+              src={src}
+              alt={alt}
+              width={PHOTO_WIDTH}
+              widths={[PHOTO_WIDTH, PHOTO_WIDTH * 2]}
+              sizes={`(min-width: 45rem) ${PHOTO_WIDTH}px, calc(50vw - 31px)`}
+              class="w-full rounded-md"
+            />
+          ))}
+        </div>
+      )
+    }
+
+    {
+      tags.length > 0 && (
+        <p class="mt-6 text-sm text-text-secondary">{tags.join(", ")}</p>
+      )
+    }
+
+    {
+      next && (
+        <p class="mt-7">
+          <InlineLink href={`/projects/${next.id}`}>
+            Next: {next.data.title}
+          </InlineLink>
+        </p>
+      )
+    }
+  </main>
+</Layout>
