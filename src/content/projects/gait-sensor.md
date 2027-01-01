@@ -13,7 +13,7 @@ gallery:
   - type: image
     src: ~assets/projects/gait-sensor/gaitposter_presentation.webp
     alt: "Wide shot of the poster presentation session at a University of Delaware research symposium"
-order: 3
+order: 4
 date: 2025-06-01
 draft: false
 ---

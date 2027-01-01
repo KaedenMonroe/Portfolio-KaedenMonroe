@@ -6,7 +6,7 @@ tags: ["Robotics", "Control Systems", "Simulink", "MATLAB", "Kinematics"]
 cover: ~assets/projects/placeholder.svg
 coverAlt: "Placeholder — drop real photo into src/assets/projects/robotic-arm-simulink/ and update cover and coverAlt"
 gallery: []
-order: 4
+order: 5
 draft: true
 ---
 

@@ -6,7 +6,7 @@ tags: ["CAD", "SolidWorks", "3D Printing", "DFM", "Electromechanical"]
 cover: ~assets/projects/placeholder.svg
 coverAlt: "Placeholder — drop real photo into src/assets/projects/electronics-enclosures/ and update cover and coverAlt"
 gallery: []
-order: 6
+order: 7
 draft: true
 ---
 

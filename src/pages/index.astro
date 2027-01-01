@@ -2,14 +2,14 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Avatar from "../components/Avatar.astro";
-import SectionWrapper from "../components/SectionWrapper.astro";
+import ContactLinks from "../components/ContactLinks.astro";
 import ProjectCarousel from "../components/ProjectCarousel.astro";
 import ProjectAside from "../components/ProjectAside.astro";
 import { getBio, getCarouselProjects, getAsideProjects } from "../lib/content";
 import { render } from "astro:content";
 
 const bio = await getBio();
-const { name, title, avatar, avatarAlt, resumeUrl } = bio.data;
+const { name, title, avatar, avatarAlt } = bio.data;
 const { Content } = await render(bio);
 
 const carouselProjects = await getCarouselProjects();
@@ -17,47 +17,39 @@ const asideProjects = await getAsideProjects();
 ---
 
 <Layout title={name} description={`${title}. Bio, research, and project work.`}>
-  <div class="lg:flex lg:min-h-screen lg:flex-col">
-    <div class="mx-auto max-w-4xl px-6 lg:shrink-0">
-      <Nav name={name} resumeHref={resumeUrl} />
+  <div class="px-gutter">
+    <Nav name={name} />
+  </div>
 
-      <SectionWrapper id="about" aria-label="About">
-        <div class="lg:mx-auto lg:max-w-(--content-width-narrow)">
-          <div class="flex items-center gap-4 lg:gap-3">
-            <Avatar src={avatar} alt={avatarAlt} />
-            <div>
-              <p class="text-xl font-medium" data-bio-name>{name}</p>
-              <p class="text-base text-text-secondary">{title}</p>
-            </div>
-          </div>
-          <div
-            class="mt-8 flex flex-col gap-4 text-base lg:mt-6 lg:gap-3 lg:leading-snug"
-          >
-            <Content />
-          </div>
+  <main>
+    <section id="about" aria-label="About" class="px-gutter">
+      <div class="flex items-center gap-3.5">
+        <Avatar src={avatar} alt={avatarAlt} />
+        <div>
+          <p class="text-xl font-medium" data-bio-name>{name}</p>
+          <p class="text-base text-text-secondary">{title}</p>
+          <ContactLinks class="mt-1" />
         </div>
-      </SectionWrapper>
-    </div>
+      </div>
+      <div class="mt-5.5 flex flex-col gap-3 text-base">
+        <Content />
+      </div>
+    </section>
 
-    <SectionWrapper
+    <section
       id="projects"
-      spaced
       aria-label="Projects"
-      class="mx-auto flex min-h-screen w-full max-w-[1800px] flex-col justify-center lg:min-h-0 lg:mt-16 lg:shrink-0"
+      class="mt-8 scroll-mt-6 sm:mt-11"
     >
       <ProjectCarousel projects={carouselProjects} />
-    </SectionWrapper>
+    </section>
 
     {
       asideProjects.length > 0 && (
-        <div class="mx-auto mt-16 w-full max-w-4xl px-6 pb-16 lg:mt-14 lg:pb-24 lg:shrink-0">
+        <div class="mt-16 px-gutter pb-16 lg:mt-14 lg:pb-24">
           <ProjectAside projects={asideProjects} />
         </div>
       )
     }
-
-    <!-- Bottom slack (desktop only): grows to fill any leftover viewport
-         height when the page is shorter than the screen. -->
-    <div class="lg:min-h-12 lg:flex-1" aria-hidden="true"></div>
-  </div>
+  </main>
 </Layout>

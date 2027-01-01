@@ -6,7 +6,7 @@ tags: ["Automation", "Python", "MCP", "Agentic AI", "Procurement"]
 cover: ~assets/projects/placeholder.svg
 coverAlt: "Placeholder — drop real photo into src/assets/projects/agentic-part-sourcing/ and update cover and coverAlt"
 gallery: []
-order: 5
+order: 6
 date: 2026-01-01
 draft: true
 ---
