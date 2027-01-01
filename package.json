@@ -16,6 +16,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "astro check",
+    "test": "node --test",
     "prepare": "husky || true"
   },
   "dependencies": {

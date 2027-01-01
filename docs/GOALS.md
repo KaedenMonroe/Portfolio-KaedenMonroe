@@ -3,7 +3,7 @@
 ## Goals, most important first
 1. **Win over engineering, robotics, and controls recruiters and hiring managers first (research labs second).** A visitor understands what Kaeden builds, sees credible project evidence, and can open the resume or get in touch within ~15 seconds.
 2. **Keep the portfolio accurate and current before polishing it.** Real headshot replacing the placeholder avatar, up-to-date bio/title/resume, and current project writeups matter more than visual flourishes.
-3. **Favor a minimal, academic-credible baseline while staying open to exploring.** Start from the restrained look (Inter, near-white canvas, UD blue accent, bio + horizontal carousel, minimal motion), but stay willing to explore stronger visual or layout ideas via `/prototype` and `/impeccable` when they earn their place.
+3. **Favor a minimal, academic-credible baseline while staying open to exploring.** Start from the restrained look (Inter, white background, UD blue accent, bio + horizontal carousel, minimal motion), but stay willing to explore stronger visual or layout ideas via `/prototype` and `/impeccable` when they earn their place.
 
 ## Tradeoffs
 - When **current, accurate content** and **visual or interaction polish** conflict, choose **content**, because a plain page with real, current work beats a polished page with a placeholder avatar and stale details.

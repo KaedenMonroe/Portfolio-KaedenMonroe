@@ -11,11 +11,14 @@
   - Scaffolded 4 draft carousel projects (`draft: true`, `~assets/projects/placeholder.svg`) with photo drop folders under `src/assets/projects/<slug>/`: `autonomous-pill-bottle-filler`, `robotic-arm-simulink`, `agentic-part-sourcing`, and `electronics-enclosures`.
   - Updated existing published carousel entries (`vip-drones`, `gait-sensor`, `wooden-frame-fea` confirmed Statics).
   - Verified full check suite passes: `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, and `pnpm build`.
+- Built `TASK-3`:
+  - Every published carousel project has its own page at `/projects/<slug>` (`src/pages/projects/[slug].astro`) with the full writeup, photos and tags. Drafts get no page.
+  - The home page shows only each project's photo, title and one-line subtitle, with email, LinkedIn and resume links beside the name, on a white background.
+  - Visual rules are in `DESIGN.md`. `pnpm test` checks the built site (`tests/site.test.mjs`); it is not part of the Check command yet.
 
 ## Next
 - `TASK-1`: Replace `src/assets/bio/avatar-placeholder.svg` with a real headshot (Goal 2).
 - `TASK-5`: Drop real photos into `src/assets/projects/<slug>/` for the 4 scaffolded carousel projects, update `cover`/`coverAlt`, and flip `draft: false`.
-- `TASK-3`: Run `/impeccable init` (or `critique`) and `/prototype` after content updates, capturing chosen visual rules in `DESIGN.md` (Goal 3).
 - `TASK-4`: Optimize `autonomous_flight.webp` output size (`2.89 MB`).
 
 ## Waiting on the user
