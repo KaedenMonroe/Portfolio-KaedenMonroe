@@ -2,7 +2,7 @@
 
 ## Last done
 - Cloned `Portfolio-KaedenMonroe` to `C:\Users\kaede\projects\Portfolio-KaedenMonroe` (`main`).
-- Committed Groundwork setup, `.gitattributes` (LF normalization), `.prettierignore` (`backlog/`), `AGENTS.md`, `CLAUDE.md`, `docs/`, and `backlog/` (`b8bf3d7`).
+- Committed Groundwork setup, `.gitattributes` (LF normalization), `.prettierignore` (`backlog/`), `AGENTS.md`, `CLAUDE.md`, `docs/`, and `backlog/` (`9621b3d`).
 - Completed `TASK-2` (bio/title, general 1-page resume, project writeups, aside section, and scaffolded carousel entries):
   - Redrafted and humanized `src/content/bio/index.md` (`20-person` VIP: Drones, dropped triathlons and build sprints line).
   - Installed `blader/humanizer` (`5.0.2`) globally (`~/.agents/skills/humanizer`, junctioned to `~/.claude/skills/humanizer` and `~/.gemini/config/skills/humanizer`) and ran it across portfolio prose and resume text.
@@ -22,5 +22,6 @@
 - `TASK-5`: Drop real photos into `src/assets/projects/<slug>/` for the 4 scaffolded carousel projects, update `cover`/`coverAlt`, and flip `draft: false`.
 
 ## Waiting on the user
+- Look over the `TASK-3` pull request before it is merged.
 - Real headshot for `TASK-1` and photos for the 4 scaffolded carousel projects (`TASK-5`).
 - Confirm whether `Minor: Mathematics` should be added to future resumes (omitted because `master-resume.yaml` omits it).

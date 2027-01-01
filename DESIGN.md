@@ -58,6 +58,8 @@ Inter everywhere, with a system sans-serif fallback. Only the regular weight is 
 | Body, captions' titles, page subtitles | 16px (project writeups 1.6 lines) |
 | Contact links                          | 15px                              |
 | Caption subtitles, tags                | 14px                              |
+| Other work: subtitles and text         | 14px                              |
+| Other work: tags and years             | 12px                              |
 
 Links are always underlined, so color is never the only cue.
 

@@ -144,9 +144,14 @@ const { projects } = Astro.props;
         viewport.focus({ preventScroll: true });
       }
     });
-    embla.on("settle", () => {
-      const { announce } = captions[embla.selectedScrollSnap()].dataset;
-      live.textContent = announce ?? "";
+    const announceActive = () => {
+      const text = captions[embla.selectedScrollSnap()].dataset.announce ?? "";
+      if (live.textContent !== text) live.textContent = text;
+    };
+    embla.on("settle", announceActive);
+    // An instant move never settles, so reduced motion announces on select.
+    embla.on("select", () => {
+      if (reducedMotion.matches) announceActive();
     });
 
     marks.forEach((mark, i) =>
