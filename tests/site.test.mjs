@@ -284,6 +284,41 @@ const stem = (src) => basename(src).replace(/\.\w+$/, "");
 const shows = (img, src) =>
   imageUrls(img).some((url) => basename(url).startsWith(`${stem(src)}.`));
 
+// ---------- contact links ----------
+
+const CONTACT_HREFS = [`mailto:${bio.email}`, bio.linkedinUrl, bio.resumeUrl];
+
+/** What a visitor gets from a link: where it goes, its name and how it opens. */
+const contactLink = (a) => ({
+  href: a.attrs.href,
+  name: nameOf(a),
+  target: a.attrs.target ?? null,
+  rel: (a.attrs.rel ?? "").split(/\s+/).filter(Boolean).sort(),
+});
+
+function homeContactLink(href) {
+  const found = byTag(home.doc, "a").filter((a) => a.attrs.href === href);
+  assert.equal(found.length, 1, `the home page should link once to ${href}`);
+  return contactLink(found[0]);
+}
+
+/**
+ * The page's one link for a contact address. A second link to the address, or
+ * one with the same name that goes elsewhere, counts against "once".
+ */
+function onlyContactLink(page, href) {
+  const { name } = homeContactLink(href);
+  const found = byTag(page.doc, "a").filter(
+    (a) => a.attrs.href === href || nameOf(a) === name,
+  );
+  assert.deepEqual(
+    found.map((a) => a.attrs.href),
+    [href],
+    `expected exactly one "${name}" link, to ${href}`,
+  );
+  return found[0];
+}
+
 // ---------- tests ----------
 
 test("the content files give these tests something to check", () => {
@@ -378,6 +413,45 @@ published.forEach((project, index) => {
               normalise(img.attrs.alt ?? "") === normalise(alt),
           ),
           `no image ${basename(src)} with alt "${alt}"`,
+        );
+      }
+    });
+
+    test("has each of the home page's contact links exactly once", () => {
+      const page = projectPage(project.slug);
+      for (const href of CONTACT_HREFS) {
+        assert.deepEqual(
+          contactLink(onlyContactLink(page, href)),
+          homeContactLink(href),
+        );
+      }
+    });
+
+    test("keeps the contact links out of any navigation", () => {
+      const page = projectPage(project.slug);
+      for (const href of CONTACT_HREFS) {
+        assert.ok(
+          !inside(onlyContactLink(page, href), (n) => n.tag === "nav"),
+          `the link to ${href} is inside a <nav>`,
+        );
+      }
+    });
+
+    test("puts the contact links before the writeup", () => {
+      const page = projectPage(project.slug);
+      const [body] = byTag(page.doc, "body");
+      // In document order, so the last element holding the writeup's first
+      // block is the innermost one around it.
+      const elements = find(body, () => true);
+      const writeup = elements.findLastIndex((n) =>
+        textOf(n).includes(project.paragraphs[0]),
+      );
+      assert.ok(writeup >= 0, "the writeup was not found");
+      for (const href of CONTACT_HREFS) {
+        const link = onlyContactLink(page, href);
+        assert.ok(
+          elements.indexOf(link) < writeup,
+          `the link to ${href} comes after the writeup starts`,
         );
       }
     });
@@ -559,6 +633,16 @@ test("no page nests a button or a link inside another", () => {
 
 describe("home page contact links", () => {
   const links = byTag(home.doc, "a");
+
+  // Project pages are compared against these, so pin what they are.
+  test("keep their names, targets and rel", () => {
+    const newTab = { target: "_blank", rel: ["noopener", "noreferrer"] };
+    assert.deepEqual(CONTACT_HREFS.map(homeContactLink), [
+      { href: CONTACT_HREFS[0], name: "Email", target: null, rel: [] },
+      { href: CONTACT_HREFS[1], name: "LinkedIn", ...newTab },
+      { href: CONTACT_HREFS[2], name: "Resume", ...newTab },
+    ]);
+  });
 
   test("has email and LinkedIn links", () => {
     for (const href of [`mailto:${bio.email}`, bio.linkedinUrl]) {
