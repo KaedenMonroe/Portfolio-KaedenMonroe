@@ -14,7 +14,7 @@ tags:
 cover: ~assets/projects/placeholder.svg
 coverAlt: "Placeholder — drop real photo into src/assets/projects/autonomous-pill-bottle-filler/ and update cover and coverAlt"
 gallery: []
-order: 2
+order: 3
 date: 2026-09-01
 draft: true
 ---

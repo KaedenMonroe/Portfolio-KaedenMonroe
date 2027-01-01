@@ -79,7 +79,7 @@ Photos have 6px corners and keep their own proportions; only a narrow screen may
 
 ### Contact links
 
-Email, LinkedIn and Resume sit under the title line beside the name. They do not repeat in the navigation.
+Email, LinkedIn and Resume sit under the title line beside the name on the home page, and at the top of each project page, opposite the link back. On narrow screens they wrap below it. They do not repeat in the navigation.
 
 ### Carousel
 
@@ -92,7 +92,7 @@ Email, LinkedIn and Resume sit under the title line beside the name. They do not
 
 ### Project page
 
-In order: link back to all projects, title, subtitle, cover (at most 420px tall, left-aligned), writeup, two-column photos, tags as one plain line, link to the next project. Give every image explicit output sizes, with no single file above 600 KB.
+In order: link back to all projects with the contact links on the same row, title, subtitle, cover (at most 420px tall, left-aligned), writeup, two-column photos, tags as one plain line, link to the next project. Give every image explicit output sizes, with no single file above 600 KB.
 
 ## Motion
 

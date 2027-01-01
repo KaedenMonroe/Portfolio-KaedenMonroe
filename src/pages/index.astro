@@ -2,15 +2,14 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Avatar from "../components/Avatar.astro";
-import InlineLink from "../components/InlineLink.astro";
+import ContactLinks from "../components/ContactLinks.astro";
 import ProjectCarousel from "../components/ProjectCarousel.astro";
 import ProjectAside from "../components/ProjectAside.astro";
 import { getBio, getCarouselProjects, getAsideProjects } from "../lib/content";
 import { render } from "astro:content";
 
 const bio = await getBio();
-const { name, title, avatar, avatarAlt, email, linkedinUrl, resumeUrl } =
-  bio.data;
+const { name, title, avatar, avatarAlt } = bio.data;
 const { Content } = await render(bio);
 
 const carouselProjects = await getCarouselProjects();
@@ -29,13 +28,7 @@ const asideProjects = await getAsideProjects();
         <div>
           <p class="text-xl font-medium" data-bio-name>{name}</p>
           <p class="text-base text-text-secondary">{title}</p>
-          <ul class="mt-1 flex gap-4.5 text-[0.9375rem]">
-            <li><InlineLink href={`mailto:${email}`}>Email</InlineLink></li>
-            <li>
-              <InlineLink href={linkedinUrl} external>LinkedIn</InlineLink>
-            </li>
-            <li><InlineLink href={resumeUrl} external>Resume</InlineLink></li>
-          </ul>
+          <ContactLinks class="mt-1" />
         </div>
       </div>
       <div class="mt-5.5 flex flex-col gap-3 text-base">

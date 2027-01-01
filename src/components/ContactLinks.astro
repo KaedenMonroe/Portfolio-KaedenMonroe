@@ -1,0 +1,17 @@
+---
+import InlineLink from "./InlineLink.astro";
+import { getBio } from "../lib/content";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const { email, linkedinUrl, resumeUrl } = (await getBio()).data;
+---
+
+<ul class:list={["flex gap-4.5 text-[0.9375rem]", className]}>
+  <li><InlineLink href={`mailto:${email}`}>Email</InlineLink></li>
+  <li><InlineLink href={linkedinUrl} external>LinkedIn</InlineLink></li>
+  <li><InlineLink href={resumeUrl} external>Resume</InlineLink></li>
+</ul>

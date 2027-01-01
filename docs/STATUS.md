@@ -15,6 +15,7 @@
 - Built `TASK-3`:
   - Every published carousel project has its own page at `/projects/<slug>` (`src/pages/projects/[slug].astro`) with the full writeup, photos and tags. Drafts get no page.
   - The home page shows only each project's photo, title and one-line subtitle, with email, LinkedIn and resume links beside the name, on a white background.
+  - Project pages carry the contact links, and the wooden frame project is second in the carousel.
   - Visual rules are in `DESIGN.md`. `pnpm test` checks the built site (`tests/site.test.mjs`); it is not part of the Check command yet.
 
 ## Next

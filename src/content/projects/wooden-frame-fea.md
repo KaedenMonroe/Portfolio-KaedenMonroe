@@ -12,7 +12,7 @@ gallery:
   - type: image
     src: ~assets/projects/wooden-frame-fea/steeringstem_blank.webp
     alt: "Assembled steering stem and fork assembly on a blank background"
-order: 7
+order: 2
 date: 2025-10-01
 draft: false
 ---
